@@ -168,6 +168,6 @@ Scorer says so instead of guessing. Older matches are missing; the
 
 ## Data and licence
 
-Match data comes from [Cricsheet](https://cricsheet.org), under the
+The code is under the MIT licence (`LICENSE`). Match data comes from [Cricsheet](https://cricsheet.org), under the
 [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/).
 Cricsheet withholds matches involving the Afghanistan men's team.
