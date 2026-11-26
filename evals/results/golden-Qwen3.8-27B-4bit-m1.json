@@ -1,0 +1,79 @@
+{
+  "cases": 259,
+  "accuracy": 0.931,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 0.818
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 1.0
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 1.0
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 1.0
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 0.6
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 0.9
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 0.829
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 0.95
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 0.75
+    }
+  },
+  "answerable_accuracy": 0.934,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 0.704,
+    "recall": 0.95
+  },
+  "clarify": {
+    "precision": 1.0,
+    "recall": 0.818
+  },
+  "latency_ms": {
+    "p50": 3265,
+    "p95": 16053,
+    "mean": 5684
+  },
+  "tokens_per_question": {
+    "input": 10020,
+    "output": 313
+  },
+  "llm_calls_per_question": 3.53,
+  "inr_per_question": 0.0,
+  "inr_per_1000_questions": 0.0,
+  "stops": {
+    "final_answer": 259
+  },
+  "errors": 0,
+  "model": "splash/mlx-community/Qwen3.8-27B-4bit",
+  "at": "2026-11-23T10:28:47+00:00",
+  "wall_s": 494.0,
+  "workers": 3,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

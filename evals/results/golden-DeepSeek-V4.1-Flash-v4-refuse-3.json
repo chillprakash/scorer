@@ -1,0 +1,47 @@
+{
+  "cases": 31,
+  "accuracy": 1.0,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 1.0
+    }
+  },
+  "answerable_accuracy": 0.0,
+  "grounded_rate": 0.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "clarify": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 3348,
+    "p95": 9593,
+    "mean": 3947
+  },
+  "tokens_per_question": {
+    "input": 6694,
+    "output": 243
+  },
+  "llm_calls_per_question": 2.39,
+  "inr_per_question": 0.1247,
+  "inr_per_1000_questions": 124.7,
+  "stops": {
+    "final_answer": 31
+  },
+  "errors": 0,
+  "model": "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash",
+  "at": "2026-11-23T09:26:04+00:00",
+  "wall_s": 16.4,
+  "workers": 8,
+  "golden": "golden.jsonl",
+  "tag": "v4-refuse-3"
+}

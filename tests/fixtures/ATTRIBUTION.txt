@@ -1,0 +1,2 @@
+Match files and people.csv rows are from Cricsheet (https://cricsheet.org),
+Open Data Commons Attribution License v1.0.

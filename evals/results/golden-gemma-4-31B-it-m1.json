@@ -1,0 +1,79 @@
+{
+  "cases": 259,
+  "accuracy": 0.958,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 1.0
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 0.978
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 1.0
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 0.6
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 0.5
+    }
+  },
+  "answerable_accuracy": 0.952,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "clarify": {
+    "precision": 0.917,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 11025,
+    "p95": 24192,
+    "mean": 12009
+  },
+  "tokens_per_question": {
+    "input": 8397,
+    "output": 164
+  },
+  "llm_calls_per_question": 3.36,
+  "inr_per_question": 0.1466,
+  "inr_per_1000_questions": 146.6,
+  "stops": {
+    "final_answer": 259
+  },
+  "errors": 0,
+  "model": "deepinfra/google/gemma-4-31B-it",
+  "at": "2026-11-23T11:25:53+00:00",
+  "wall_s": 397.4,
+  "workers": 8,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

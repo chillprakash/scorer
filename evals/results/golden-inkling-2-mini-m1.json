@@ -1,0 +1,80 @@
+{
+  "cases": 259,
+  "accuracy": 0.961,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 1.0
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 0.978
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 0.967
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 0.75
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 0.625
+    }
+  },
+  "answerable_accuracy": 0.978,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 0.75
+  },
+  "clarify": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 33500,
+    "p95": 81735,
+    "mean": 37037
+  },
+  "tokens_per_question": {
+    "input": 15767,
+    "output": 686
+  },
+  "llm_calls_per_question": 4.53,
+  "inr_per_question": 0.0,
+  "inr_per_1000_questions": 0.0,
+  "stops": {
+    "deadline": 8,
+    "final_answer": 251
+  },
+  "errors": 8,
+  "model": "local/inkling-2-mini",
+  "at": "2026-11-23T13:12:47+00:00",
+  "wall_s": 4801.8,
+  "workers": 2,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

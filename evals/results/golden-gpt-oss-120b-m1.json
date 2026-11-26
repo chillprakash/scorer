@@ -1,0 +1,81 @@
+{
+  "cases": 259,
+  "accuracy": 0.591,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 0.636
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 0.529
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 0.8
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 0.7
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 0.067
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 0.067
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 0.4
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 0.829
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 0.75
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 0.25
+    }
+  },
+  "answerable_accuracy": 0.575,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 0.75
+  },
+  "clarify": {
+    "precision": 0.778,
+    "recall": 0.636
+  },
+  "latency_ms": {
+    "p50": 36226,
+    "p95": 79642,
+    "mean": 39172
+  },
+  "tokens_per_question": {
+    "input": 4120,
+    "output": 308
+  },
+  "llm_calls_per_question": 1.92,
+  "inr_per_question": 0.0172,
+  "inr_per_1000_questions": 17.2,
+  "stops": {
+    "deadline": 4,
+    "exception": 97,
+    "final_answer": 158
+  },
+  "errors": 101,
+  "model": "deepinfra/openai/gpt-oss-120b",
+  "at": "2026-11-23T11:44:58+00:00",
+  "wall_s": 1144.1,
+  "workers": 8,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

@@ -1,0 +1,79 @@
+{
+  "cases": 259,
+  "accuracy": 1.0,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 1.0
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 1.0
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 1.0
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 1.0
+    }
+  },
+  "answerable_accuracy": 1.0,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "clarify": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 15429,
+    "p95": 23860,
+    "mean": 16023
+  },
+  "tokens_per_question": {
+    "input": 18029,
+    "output": 535
+  },
+  "llm_calls_per_question": 4.17,
+  "inr_per_question": 0.0,
+  "inr_per_1000_questions": 0.0,
+  "stops": {
+    "final_answer": 259
+  },
+  "errors": 0,
+  "model": "claude/opus",
+  "at": "2026-11-24T07:54:26+00:00",
+  "wall_s": 1042.8,
+  "workers": 4,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

@@ -1,0 +1,80 @@
+{
+  "cases": 259,
+  "accuracy": 0.985,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 0.986
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 0.978
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 0.967
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 0.971
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 1.0
+    }
+  },
+  "answerable_accuracy": 0.982,
+  "grounded_rate": 0.996,
+  "ungrounded_answers": 1,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "clarify": {
+    "precision": 0.846,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 6556,
+    "p95": 9151,
+    "mean": 6867
+  },
+  "tokens_per_question": {
+    "input": 19430,
+    "output": 627
+  },
+  "llm_calls_per_question": 4.71,
+  "inr_per_question": 0.0,
+  "inr_per_1000_questions": 0.0,
+  "stops": {
+    "final_answer": 257,
+    "success": 2
+  },
+  "errors": 2,
+  "model": "claude/haiku",
+  "at": "2026-11-24T07:37:02+00:00",
+  "wall_s": 448.7,
+  "workers": 4,
+  "golden": "golden.jsonl",
+  "tag": "m1"
+}

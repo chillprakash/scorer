@@ -1,0 +1,119 @@
+# The tools the agent may call. Contract first: change this file, then the
+# code in src/scorer/tools.py, then the tests. Each tool returns JSON; every
+# result carries a `ref` (r1, r2, ...) the answer cites, so the grounding
+# check can trace each number to the tool result it came from.
+version: 1
+tools:
+  - name: resolve_entity
+    description: >
+      Find players, teams, venues or competitions by any spelling: full name,
+      short name ("Kohli", "MSD"), Tamil script, or a misspelling. Returns
+      candidates with ids. When more than one candidate fits, ask the user
+      which one they mean; never pick silently.
+    input:
+      type: object
+      required: [text, kind]
+      properties:
+        text: { type: string, maxLength: 120 }
+        kind: { enum: [player, team, venue, competition] }
+        event: { type: string, description: "players only: keep those who played in this competition (any spelling)" }
+        year: { type: integer, description: "players only: keep those who played in this calendar year" }
+        limit: { type: integer, minimum: 1, maximum: 10, default: 5 }
+    output:
+      ref: string
+      candidates:
+        - id: string            # person_id, team name, venue name or event name
+          name: string
+          detail: string        # e.g. "IPL 2008-2026, 252 matches"
+          score: number         # 0..1, similarity weighted a little by matches played
+      ambiguous: boolean        # two or more candidates fit about equally: ask the user
+
+  - name: find_examples
+    description: >
+      Verified example questions with the SQL that answers them, closest to
+      the user's question first. Use them as patterns; do not copy ids from
+      them.
+    input:
+      type: object
+      required: [question]
+      properties:
+        question: { type: string, maxLength: 500 }
+        limit: { type: integer, minimum: 1, maximum: 8, default: 4 }
+    output:
+      ref: string
+      examples: [{ question: string, sql: string }]
+
+  - name: run_sql
+    description: >
+      Run one read-only SELECT against the cricket database (schema in the
+      system prompt). Prefer the views bat_innings, bowl_innings and
+      match_summary. 5 s timeout, at most 200 rows returned.
+    input:
+      type: object
+      required: [sql]
+      properties:
+        sql: { type: string, maxLength: 8000 }
+    output:
+      ref: string
+      columns: [string]
+      rows: [[any]]
+      row_count: integer        # rows the query produced (may exceed rows returned)
+      truncated: boolean
+      ms: integer
+    errors:
+      - code: sql_error         # message from Postgres, fed back to the model
+      - code: timeout
+      - code: not_read_only
+
+  - name: coverage
+    description: >
+      What the data covers: for a competition, format or team, the first and
+      last match date and the match count. Call it before saying a player
+      never did something, and before answering about an old season.
+    input:
+      type: object
+      properties:
+        match_type: { type: string }
+        event: { type: string }
+        team: { type: string }
+        gender: { enum: [male, female] }
+    output:
+      ref: string
+      rows: [{ match_type: string, gender: string, event: string, matches: integer, first: string, last: string }]
+
+  - name: win_probability
+    description: >
+      The chasing side's chance of winning at the end of each over of a
+      limited-overs chase (T20 or 50-over, not reduced by rain), from Scorer's
+      trained model. Find the match_id with run_sql first. Probabilities are
+      model estimates: say so, and quote them as percentages.
+    input:
+      type: object
+      required: [match_id]
+      properties:
+        match_id: { type: integer }
+    output:
+      ref: string
+      chasing_team: string
+      target: integer
+      won: boolean              # what actually happened
+      model: string             # e.g. winprob-lgb 2026-11-23, test log loss 0.381
+      summary: { peak: { over: integer, win_pct: number }, low: { over: integer, win_pct: number },
+                 biggest_swing: { over: integer, from_pct: number, to_pct: number } }   # computed, not left to the model
+      overs: [{ over: integer, runs: integer, wickets: integer, runs_needed: integer, balls_left: integer, win_pct: number }]   # over counted from 1
+    errors:
+      - code: not_a_chase       # no second innings, reduced by rain, tie or no result
+
+  - name: final_answer
+    description: >
+      Finish. kind=answer: the answer, citing the ref of the tool result each
+      number came from, e.g. "973 runs [r3]". kind=clarify: the question fits
+      more than one player/team; list the candidates and ask which. kind=refuse:
+      the data cannot answer (say what is missing and what it can answer
+      instead). Write in the user's language.
+    input:
+      type: object
+      required: [kind, text]
+      properties:
+        kind: { enum: [answer, clarify, refuse] }
+        text: { type: string, maxLength: 3000 }

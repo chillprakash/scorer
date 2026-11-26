@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/json/
+data/cache/
+CLAUDE.md
+.env
+evals/results/*.tmp
+web/node_modules/
+web/dist/

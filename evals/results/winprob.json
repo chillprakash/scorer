@@ -1,0 +1,229 @@
+{
+  "trained_at": "2026-11-23T15:00:24+0530",
+  "data": {
+    "rows": {
+      "train": 1522127,
+      "val": 218132,
+      "test": 684671
+    },
+    "matches": {
+      "train": 9758,
+      "val": 1608,
+      "test": 5366
+    }
+  },
+  "split": "train <=2022, validate 2023, test 2024-2026",
+  "results": {
+    "base_rate": {
+      "log_loss": 0.6922,
+      "brier": 0.2495,
+      "auc": 0.5197,
+      "ece": 0.0032,
+      "calibration": [
+        {
+          "bin": "0.4-0.5",
+          "n": 684671,
+          "predicted": 0.488,
+          "actual": 0.485
+        }
+      ]
+    },
+    "logistic": {
+      "log_loss": 0.4185,
+      "brier": 0.1374,
+      "auc": 0.888,
+      "ece": 0.023,
+      "calibration": [
+        {
+          "bin": "0.0-0.1",
+          "n": 149041,
+          "predicted": 0.031,
+          "actual": 0.042
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 61162,
+          "predicted": 0.148,
+          "actual": 0.176
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 48823,
+          "predicted": 0.248,
+          "actual": 0.273
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 43802,
+          "predicted": 0.349,
+          "actual": 0.367
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 41290,
+          "predicted": 0.449,
+          "actual": 0.447
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 41998,
+          "predicted": 0.55,
+          "actual": 0.532
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 45154,
+          "predicted": 0.651,
+          "actual": 0.598
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 53299,
+          "predicted": 0.752,
+          "actual": 0.695
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 68270,
+          "predicted": 0.853,
+          "actual": 0.8
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 131832,
+          "predicted": 0.958,
+          "actual": 0.955
+        }
+      ]
+    },
+    "gradient_boosted": {
+      "log_loss": 0.3806,
+      "brier": 0.1241,
+      "auc": 0.9074,
+      "ece": 0.0124,
+      "calibration": [
+        {
+          "bin": "0.0-0.1",
+          "n": 160851,
+          "predicted": 0.034,
+          "actual": 0.034
+        },
+        {
+          "bin": "0.1-0.2",
+          "n": 62067,
+          "predicted": 0.147,
+          "actual": 0.172
+        },
+        {
+          "bin": "0.2-0.3",
+          "n": 50834,
+          "predicted": 0.248,
+          "actual": 0.277
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 47672,
+          "predicted": 0.348,
+          "actual": 0.374
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 42148,
+          "predicted": 0.449,
+          "actual": 0.471
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 40156,
+          "predicted": 0.551,
+          "actual": 0.558
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 40610,
+          "predicted": 0.65,
+          "actual": 0.642
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 41776,
+          "predicted": 0.75,
+          "actual": 0.724
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 50178,
+          "predicted": 0.853,
+          "actual": 0.835
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 148379,
+          "predicted": 0.97,
+          "actual": 0.965
+        }
+      ]
+    }
+  },
+  "gradient_boosted_by_slice": {
+    "T20": {
+      "log_loss": 0.3573,
+      "brier": 0.1162,
+      "auc": 0.9187,
+      "ece": 0.014,
+      "rows": 493353
+    },
+    "50-over": {
+      "log_loss": 0.4408,
+      "brier": 0.1445,
+      "auc": 0.8788,
+      "ece": 0.0435,
+      "rows": 191318
+    },
+    "first third": {
+      "log_loss": 0.4697,
+      "brier": 0.1567,
+      "auc": 0.8532,
+      "ece": 0.0205,
+      "rows": 267881
+    },
+    "last third": {
+      "log_loss": 0.2671,
+      "brier": 0.0842,
+      "auc": 0.9555,
+      "ece": 0.0151,
+      "rows": 166822
+    },
+    "women": {
+      "log_loss": 0.3509,
+      "brier": 0.1141,
+      "auc": 0.9205,
+      "ece": 0.0117,
+      "rows": 214141
+    },
+    "men": {
+      "log_loss": 0.3941,
+      "brier": 0.1287,
+      "auc": 0.9006,
+      "ece": 0.0137,
+      "rows": 470530
+    }
+  },
+  "feature_gain": {
+    "req_rate": 3983628.0,
+    "runs_needed": 1586844.0,
+    "cur_rate": 1065229.0,
+    "wickets_left": 963826.0,
+    "target": 709971.0,
+    "year": 224502.0,
+    "female": 164251.0,
+    "international": 94875.0,
+    "is_t20": 68365.0,
+    "balls_left": 32214.0
+  },
+  "best_iteration": 178,
+  "seconds": {
+    "load": 5.6,
+    "total": 12.2
+  }
+}

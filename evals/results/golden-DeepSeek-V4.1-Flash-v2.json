@@ -1,0 +1,79 @@
+{
+  "cases": 259,
+  "accuracy": 0.992,
+  "by_category": {
+    "ambiguous": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "batting": {
+      "n": 70,
+      "accuracy": 1.0
+    },
+    "bowling": {
+      "n": 45,
+      "accuracy": 0.978
+    },
+    "matches": {
+      "n": 30,
+      "accuracy": 1.0
+    },
+    "matchups": {
+      "n": 15,
+      "accuracy": 0.933
+    },
+    "phases": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "tamil": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "teams": {
+      "n": 35,
+      "accuracy": 1.0
+    },
+    "unanswerable": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "venues": {
+      "n": 8,
+      "accuracy": 1.0
+    }
+  },
+  "answerable_accuracy": 0.991,
+  "grounded_rate": 1.0,
+  "ungrounded_answers": 0,
+  "refuse": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "clarify": {
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "p50": 6053,
+    "p95": 8838,
+    "mean": 6187
+  },
+  "tokens_per_question": {
+    "input": 10316,
+    "output": 376
+  },
+  "llm_calls_per_question": 3.88,
+  "inr_per_question": 0.1923,
+  "inr_per_1000_questions": 192.3,
+  "stops": {
+    "final_answer": 259
+  },
+  "errors": 0,
+  "model": "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash",
+  "at": "2026-11-23T09:20:46+00:00",
+  "wall_s": 207.7,
+  "workers": 8,
+  "golden": "golden.jsonl",
+  "tag": "v2"
+}
