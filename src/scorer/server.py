@@ -23,7 +23,7 @@ DEFAULT_MODEL = os.environ.get("SCORER_MODEL", "deepinfra/deepseek-ai/DeepSeek-V
 HISTORY_TURNS = 3
 
 app = FastAPI(title="Scorer", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("SCORER_CORS", "http://127.0.0.1:4821,http://localhost:4821,http://max:4821").split(","),
+app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("SCORER_CORS", "http://127.0.0.1:4821,http://localhost:4821").split(","),
                    allow_methods=["GET", "POST"], allow_headers=["content-type"])
 _db: ConnectionPool | None = None
 

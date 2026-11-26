@@ -18,6 +18,7 @@ export default defineConfig({
       },
     },
   ],
-  server: { host: '0.0.0.0', port: 4821, allowedHosts: ['max', '.ts.net'],  // Tailscale names from the MacBook
+  server: { host: '0.0.0.0', port: 4821, // Other host names (e.g. a LAN or Tailscale name): SCORER_ALLOWED_HOSTS=myhost,.ts.net
+           allowedHosts: process.env.SCORER_ALLOWED_HOSTS?.split(',') ?? [],
             strictPort: true, proxy: { '/v1': 'http://127.0.0.1:4820' } },
 });

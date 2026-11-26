@@ -22,18 +22,15 @@ USD_INR = float(os.environ.get("SCORER_USD_INR", "84.0"))
 PROVIDERS = {
     "deepinfra": {"url": "https://api.deepinfra.com/v1/openai", "key_env": "DEEPINFRA_API_KEY"},
     "local": {"url": os.environ.get("SCORER_LOCAL_URL", "http://127.0.0.1:9128/v1"), "key_env": None},
-    "splash": {"url": os.environ.get("SCORER_SPLASH_URL", "http://127.0.0.1:9140/v1"), "key_env": None},  # Splash on this Mac
+    "splash": {"url": os.environ.get("SCORER_SPLASH_URL", "http://127.0.0.1:9140/v1"), "key_env": None},  # a second local server (e.g. MLX)
 }
 
 
 def _deepinfra_key() -> str:
     k = os.environ.get("DEEPINFRA_API_KEY")
-    if k:
-        return k
-    auth = Path.home() / ".pi" / "agent" / "auth.json"  # the key Pi already uses on this machine
-    if auth.exists():
-        return json.loads(auth.read_text())["deepinfra"]["key"]
-    raise RuntimeError("Set DEEPINFRA_API_KEY")
+    if not k:
+        raise RuntimeError("Set DEEPINFRA_API_KEY")
+    return k
 
 
 def prices() -> dict[str, tuple[float, float]]:
